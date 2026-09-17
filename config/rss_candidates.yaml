@@ -1,0 +1,55 @@
+# 候选/校验目录，不被运行时自动加载。fed-monetary、ecb-press、bis-research、arxiv-q-fin、arxiv-econ 已在主配置启用。
+# 启用方式：选择条目复制到 config.yaml 的 rss.feeds，并改 enabled: true。
+# 核验：2026-09-17 官方目录及 HTTP/XML；可访问不保证最新、全文或长期稳定。
+# 新源首次运行可能推送历史窗口内全部条目，宜先做无推送抓取建立基线。
+feeds:
+  - id: fed-monetary
+    name: Federal Reserve Monetary Policy
+    url: https://www.federalreserve.gov/feeds/press_monetary.xml
+    enabled: false
+    max_age_days: 7
+  - id: fed-speeches
+    name: Federal Reserve Speeches
+    url: https://www.federalreserve.gov/feeds/speeches.xml
+    enabled: false
+    max_age_days: 7
+  - id: ecb-press
+    name: ECB Press Releases and Speeches
+    url: https://www.ecb.europa.eu/rss/press.html
+    enabled: false
+    max_age_days: 7
+  - id: bis-research
+    name: BIS Research
+    url: https://www.bis.org/doclist/bis_fsi_publs.rss
+    enabled: false
+    max_age_days: 14
+  - id: nber-working-papers
+    name: NBER Working Papers
+    url: https://back.nber.org/rss/new.xml
+    enabled: false
+    max_age_days: 14
+  - id: arxiv-q-fin
+    name: arXiv Quantitative Finance
+    url: https://rss.arxiv.org/rss/q-fin
+    enabled: false
+    max_age_days: 14
+  - id: arxiv-econ
+    name: arXiv Economics
+    url: https://rss.arxiv.org/rss/econ
+    enabled: false
+    max_age_days: 14
+  - id: qje-advance
+    name: Quarterly Journal of Economics Advance Access
+    url: https://academic.oup.com/rss/site_5504/advanceAccess_3365.xml
+    enabled: false
+    max_age_days: 14
+  - id: bbc-business
+    name: BBC Business
+    url: https://feeds.bbci.co.uk/news/business/rss.xml
+    enabled: false
+    max_age_days: 2
+  - id: cointelegraph
+    name: Cointelegraph
+    url: https://cointelegraph.com/rss
+    enabled: false
+    max_age_days: 2

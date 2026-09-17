@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+output/
+.local-backups/
+__pycache__/
+*.py[cod]
+.venv/
+*.pem
+*.key

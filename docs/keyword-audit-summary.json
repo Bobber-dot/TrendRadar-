@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-09-17",
+  "deduplication": "source + URL (or title if URL absent)",
+  "counts": {
+    "news_total": 343,
+    "news_matched": 330,
+    "rss_total": 1841,
+    "rss_matched": 1017
+  },
+  "total": 2184,
+  "matched": 1347,
+  "note": "历史缓存标题回放，未按发布时间过滤；通过率不等于准确率或召回率。",
+  "full_audit": "output/html/2026-09-17/keyword-audit.json",
+  "tests": "11 passed; HTTP mocked; retention uses temporary files"
+}

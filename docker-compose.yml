@@ -1,0 +1,33 @@
+services:
+  trendradar:
+    # Pin the verified 6.10.0 image: local notification overrides depend on its API.
+    image: wantcat/trendradar@sha256:de396d242c105d697c2765f5341ca71a45d9bcefe934d1d32b511eeae2f0d0be
+    container_name: trendradar
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEBSERVER_PORT:-8080}:${WEBSERVER_PORT:-8080}"
+    volumes:
+      - ./config:/app/config:ro
+      - ./output:/app/output
+      - ./trendradar/notification/batch.py:/app/trendradar/notification/batch.py:ro
+      - ./trendradar/notification/splitter.py:/app/trendradar/notification/splitter.py:ro
+      - ./trendradar/notification/compact.py:/app/trendradar/notification/compact.py:ro
+      - ./trendradar/core/analyzer.py:/app/trendradar/core/analyzer.py:ro
+      - ./trendradar/core/rss_policy.py:/app/trendradar/core/rss_policy.py:ro
+      - ./trendradar/storage/local.py:/app/trendradar/storage/local.py:ro
+      - ./trendradar/storage/rss_history.py:/app/trendradar/storage/rss_history.py:ro
+      - ./trendradar/crawler/rss/fetcher.py:/app/trendradar/crawler/rss/fetcher.py:ro
+      - ./trendradar/crawler/rss/eastmoney.py:/app/trendradar/crawler/rss/eastmoney.py:ro
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      WEBSERVER_PORT: ${WEBSERVER_PORT:-8080}
+      CRON_SCHEDULE: ${CRON_SCHEDULE:-*/10 * * * *}
+      RUN_MODE: cron
+      IMMEDIATE_RUN: "false"
+      # Only titles/links and timestamps in the existing Markdown webhook.
+      NEWS_ONLY: "true"
+      GENERIC_WEBHOOK_URL: ${GENERIC_WEBHOOK_URL:-}
+      WEWORK_WEBHOOK_URL: ${WEWORK_WEBHOOK_URL:-}
+      WEWORK_MSG_TYPE: text

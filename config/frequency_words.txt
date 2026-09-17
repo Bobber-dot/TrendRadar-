@@ -1,0 +1,57 @@
+# Version: 2.4.0
+# 政经/市场宽召回词表。只过滤推送，原始抓取仍入库保留两周。
+# 空行分组；组内任一词命中即可。英文使用 ASCII 字母数字边界，兼容中文夹写 CPI/AI，避免 AI 命中 training。
+# GLOBAL_FILTER 只支持字面子串，不支持正则。硬排除保持克制，不能保证零漏报。
+# 不全局屏蔽 体育/游戏/疫情/天气/犯罪：它们也可能影响上市公司和供给。
+# 不使用 !组内排除：本版本实际会把它应用于全部词组。
+
+[GLOBAL_FILTER]
+优惠码
+领券立减
+限时派发
+大额时长补偿包
+星座运势
+明星穿搭
+celebrity style
+daily horoscope
+coupon code
+promo code
+
+[WORD_GROUPS]
+
+[宏观与央行]
+/美联储|央行|欧洲央行|日本央行|英国央行|货币政策|财政政策|加息|降息|降准|利率|通胀|通缩|非农|失业|就业|经济增长|经济衰退|经济数据|经济复苏|国内生产总值|采购经理|消费信心|零售销售|居民收入|国家统计局|工业增加值|固定资产投资|人口|老龄化|老人比小孩|出生率|贝森特|沃什|鲍威尔|拉加德|植田和男/
+/(?<![a-z0-9_])(fed|fomc|ecb|boj|boe|pboc|gdp|cpi|ppi|pce|pmi|ism|central banks?|federal reserve|interest rates?|rate (?:hikes?|cuts?|decisions?)|inflation|deflation|disinflation|stagflation|recession|econom(?:y|ies|ic)|monetary|fiscal|nonfarm|payrolls?|unemployment|employment|jobless|retail sales|consumer (?:prices?|confidence|spending)|incomes?|poverty|warsh|powell|lagarde)(?![a-z0-9_])/
+
+[财政贸易与监管]
+/关税|贸易|出口|进口|制裁|禁运|实体清单|出口管制|债务上限|财政|财经|预算|税收|减税|加税|补贴|刺激计划|政府停摆|国债|特别债|地方债|产业政策|监管|反垄断|反倾销|反补贴|证监会|银保监|金融监管|证券法|数字货币法案/
+/(?<![a-z0-9_])(tariffs?|trade|exports?|imports?|sanctions?|embargo|export controls?|debt ceiling|budgets?|tax(?:es|ation)?|subsid(?:y|ies)|stimulus|government shutdown|treasur(?:y|ies)|sovereign|regulat(?:or|ors|ion|ions|ory)|antitrust|sec|cftc|ftc|fdic|legislation|bills?|customs|congressional|gop|democrats?|republicans?)(?![a-z0-9_])/
+
+[政治与地缘风险]
+/总统|总理|首相|选举|大选|议会|国会|参议院|众议院|白宫|国务院|政治局|外交|峰会|特朗普|习近平|普京|泽连斯基|战争|冲突|停火|军事|美军|武器|导弹|封锁|海峡|红海|苏伊士|霍尔木兹|台海|俄乌|中东|以色列|伊朗|朝鲜|北约|欧盟|移民|签证|大使馆/
+/(?<![a-z0-9_])(president|presidential|prime minister|elections?|midterms?|parliament|congress|senate|white house|cabinet|diploma(?:cy|tic)|summit|trump|biden|xi jinping|putin|zelenskyy?|wars?|conflict|ceasefire|military|missiles?|blockade|strait|hormuz|suez|red sea|ukraine|russia|iran|israel|taiwan|nato|european union|geopolitic\w*|immigra\w*|migrants?|north korea|hamas|gaza|israeli|soldiers?|troops?|weapons?|rebel|attacks?|middle east|brics|tensions|cease-fire)(?![a-z0-9_])/
+
+[股票债券与金融风险]
+/股市|股票|股价|A股|港股|美股|债券|债市|美债|收益率|汇率|外汇|人民币|美元|日元|欧元|英镑|黄金|白银|银行|保险|基金|证券|期货|期权|信贷|贷款|流动性|融资|杠杆|违约|破产|重组|挤兑|回购|分红|派息|上市|退市|增发|减持|增持|收盘|开盘|涨停|跌停|领涨|暴跌|跳水|熔断|上证|深证|沪深|创业板|科创|恒生|纳斯达克|标普|道指|北交所|沪指|深成指|恒指|恒科|成交|地量|中签|新股|申购|解禁|临停|私募|投资|资本|估值|股份/
+/(?<![a-z0-9_])(stocks?|shares?|equities|equity|bonds?|yields?|forex|currenc(?:y|ies)|dollars?|yuan|yen|euro|sterling|gold|silver|banks?|banking|insur(?:ance|er|ers)|funds?|securities|futures|options?|credit|loans?|liquidity|leverage|default|bankrupt\w*|restructur\w*|buybacks?|dividends?|ipos?|etfs?|delist\w*|nasdaq|s&p|dow|selloff|sell-off|rall(?:y|ies)|wall street|financial|markets?|traders?|trading|valuations?|funding|stakes?|debt|payments?|financial|invest(?:ing|ment|ments|ors?))(?![a-z0-9_])/
+
+[企业经营与重大事项]
+/财报|业绩|营收|营业收入|净利润|盈利|利润|亏损|现金流|资产负债|业绩指引|并购|收购|要约|资产出售|拆分|分拆|裁员|裁撤|招股|股东|董事会|董事长|首席执行官|交付|销量|订单|产能|停产|投产|召回|专利|诉讼|反腐|调查|审计|停职|离职|辞职|被限高|年报|季报|半年报|公告|出货|需求|涨价|降价|扩产|高管|国采|集采|罚款|合同/
+/(?<![a-z0-9_])(earnings|revenues?|profits?|losses|cash flow|balance sheet|guidance|mergers?|acqui(?:sition|sitions|re|res|red)|takeovers?|buyouts?|divest\w*|spin-?off|layoffs?|job cuts|shareholders?|ceo|cfo|board|deliveries|sales|orders?|production|recalls?|patents?|lawsuits?|litigation|investigat\w*|audits?|resign\w*|wholesale prices|partnerships?|media deal|box office|retailers?|social security)(?![a-z0-9_])/
+
+[加密资产与链上风险]
+/比特币|以太坊|加密货币|加密资产|数字货币|虚拟币|稳定币|区块链|币圈|链上|公链|代币|挖矿|矿工|算力|交易所|爆仓|清算|脱锚|去锚|跨链桥|私钥|质押|解锁|空投|币安|欧易|火币/
+/(?<![a-z0-9_])(bitcoin|btc|ethereum|ether|eth|crypto\w*|stablecoins?|blockchain|web3|defi|cefi|nfts?|tokens?|tokenization|altcoins?|solana|sol|xrp|ripple|usdt|usdc|tether|circle|coinbase|binance|okx|kraken|uniswap|aave|chainlink|on-chain|staking|halving|depeg\w*|liquidations?|airdrops?|hacks?|exploits?|ransomware)(?![a-z0-9_])/
+
+[能源大宗与供应链]
+/原油|石油|天然气|煤炭|电力|电网|电价|能源|核电|铀|稀土|锂|铜|铝|铁矿|钢铁|大豆|小麦|玉米|粮食|化肥|航运|运价|运费|港口|物流|供应链|罢工|停电|断供|短缺|供应中断|干旱|洪水|台风|飓风|地震|疫情|禽流感|油价|输油|钨|有色金属/
+/(?<![a-z0-9_])(oil|crude|brent|wti|opec|lng|natural gas|coal|electricity|power|energy|nuclear|uranium|rare earths?|lithium|copper|alumin\w*|iron ore|steel|commodit\w*|soybeans?|wheat|corn|grain|fertili\w*|shipping|freight|ports?|logistics|supply chain|strikes?|blackouts?|outages?|shortages?|drought|flood\w*|hurricanes?|earthquakes?|pandemic|bird flu|gas prices|fuel|airfares)(?![a-z0-9_])/
+
+[科技产业与医疗]
+/集成电路|人工智能|大模型|芯片|半导体|光刻|算力|数据中心|云计算|机器人|自动驾驶|新能源|电动车|汽车|光伏|储能|电池|医药|制药|临床|新药|疫苗|专利|房地产|楼市|住房|房贷|地产|房价|消费|零售|电商|制造业|航空|航空航天|卫星|千帆星座|太空|存储|光模块|光通信|网络安全|适应症|获批|半导体|折叠屏|手机|充电/
+/(?<![a-z0-9_])(ai|artificial intelligence|llms?|chips?|semiconductors?|foundr(?:y|ies)|data cent(?:er|re)s?|cloud computing|robot\w*|autonomous|electric vehicles?|evs?|solar|batter(?:y|ies)|biotech|pharma\w*|clinical|drug approval|fda|vaccines?|real estate|housing|mortgages?|retail|e-commerce|manufactur\w*|airlines?|aerospace|glp-1|gene therapy|space|auto|hyperscalers?|tech)(?![a-z0-9_])/
+
+[重点企业与专业快讯]
+# 初始观察池，按实际持仓补充股票代码、正式名、别名；不是完整上市公司覆盖。
+/英伟达|台积电|阿斯麦|苹果公司|微软|谷歌|亚马逊|特斯拉|伯克希尔|摩根大通|高盛|阿里|腾讯|字节|华为|中芯|宁德时代|比亚迪|茅台|万科|恒大|碧桂园|小米|美团|京东|百度|商汤|苹果|黄仁勋|马斯克|奥尔特曼|甲骨文|戴尔|美光|燧原|联发科|高通|海力士|DeepSeek|华尔街见闻早餐|财联社早报/
+/(?<![a-z0-9_])(nvidia|nvda|tsmc|tsm|asml|apple|aapl|microsoft|msft|alphabet|googl?|google|amazon|amzn|tesla|tsla|meta|berkshire|jpmorgan|goldman sachs|alibaba|baba|tencent|bytedance|huawei|smic|catl|byd|deepseek|openai|anthropic|samsung|intel|amd|broadcom|avgo|strategy|microstrategy|mstr|iphone|elon musk|oracle|orcl|dell|micron|mu|ford|gm|nike|wells fargo|lilly|costco|uber|kraft heinz|cramer|buffett)(?![a-z0-9_])/

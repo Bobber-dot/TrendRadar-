@@ -1,0 +1,22 @@
+# Selected official feeds and stock-associated CMS news bypass title keywords.
+# Freshness filtering and incremental detection still happen upstream.
+# Research titles often contain no finance news keywords. Do not use a global catch-all.
+include_sources:
+  - id: fed-monetary
+    name: 美联储货币政策
+  - id: ecb-press
+    name: 欧洲央行决策与发布
+  - id: bis-research
+    name: BIS国际金融研究
+  - id: arxiv-q-fin
+    name: arXiv量化金融预印本
+  - id: arxiv-econ
+    name: arXiv经济学预印本
+  - id: eastmoney-micron
+    name: 美光公司资讯
+  - id: eastmoney-hynix
+    name: SK海力士公司资讯
+  - id: eastmoney-boe
+    name: 京东方公司资讯
+  - id: eastmoney-cxmt
+    name: 长鑫公司资讯

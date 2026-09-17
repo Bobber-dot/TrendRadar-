@@ -1,0 +1,23 @@
+# 东方财富公开个股资讯；无需 Choice/API 账户。证券代码已核对网页 quotecode。
+# aliases 用于人工核验/审计，不能作为标题硬过滤，避免遗漏正文相关的报道。
+page_size: 100
+max_pages: 5
+lookback_days: 3
+page_interval_seconds: 1
+companies:
+  - id: eastmoney-micron
+    name: 美光
+    quote_code: "105.MU"
+    aliases: [美光, Micron]
+  - id: eastmoney-hynix
+    name: SK海力士
+    quote_code: "105.SKHY"
+    aliases: [海力士, 海力斯, Hynix]
+  - id: eastmoney-boe
+    name: 京东方
+    quote_code: "0.000725"
+    aliases: [京东方, BOE]
+  - id: eastmoney-cxmt
+    name: 长鑫
+    quote_code: "1.688825"
+    aliases: [长鑫, CXMT, ChangXin]
